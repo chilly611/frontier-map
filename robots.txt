@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://frontiermap.theknowledgegardens.com/sitemap.xml

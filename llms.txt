@@ -1,0 +1,12 @@
+# The Knowledge Gardens — Frontier Map v3
+
+The Frontier 59 is the canonical roster of all gardens in The Knowledge Gardens
+umbrella platform. One architecture deployed across 59 domains where knowledge
+is fragmented and verification is non-negotiable.
+
+- Deployed (3): OKG (orchids), BKG (builders), TKG (toxicology)
+- Building (8): HKG (health), MKG (Marker biomarkers), PKG (Parenting), FshKG (Fashion), VanKG (Vanilla — Ecuagenera partnership), NMK (NatureMark POD commerce), CulKG (Cultivar nursery + robotics), ResKG (Resale & Vintage)
+- Industry-Scoped post-seed (9): LKG, EdKG, FKG, AgKG, EKG, REKG, PhKG, IKG, GKG
+- Frontier (39): research-grade gardens across 5 tiers, gated until HKG + BKG MRR
+
+"The ground truth AI needs to survive."

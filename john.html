@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>John's Demo Script · Knowledge Gardens</title>
+<meta name="description" content="Field briefing for John — Knowledge Gardens demo to the doctor, May 28 2026.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --parchment:      #F5F0E8;
+  --parchment-deep: #EFE8DC;
+  --parchment-warm: #F8F3EB;
+  --copper:         #B87333;
+  --copper-deep:    #8E5524;
+  --copper-line:    rgba(184, 115, 51, 0.30);
+  --steel:          #71797E;
+  --steel-light:    #A8ADB1;
+  --forest-ink:     #0F2419;
+  --forest:         #1A3A2E;
+  --moss:           #3C5A4A;
+  --sage:           #5A7561;
+  --warning:        #8B2A1F;
+  --display: 'Cormorant Garamond', Georgia, serif;
+  --mono:    'Space Mono', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: var(--display);
+  background: var(--parchment);
+  color: var(--forest-ink);
+  line-height: 1.55;
+  font-size: 18px;
+  -webkit-font-smoothing: antialiased;
+  padding: 20px 18px 60px;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+/* Bigger on phones — easier to read at arm's length */
+@media (max-width: 600px) {
+  body { font-size: 17px; padding: 16px 14px 48px; }
+}
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--copper-deep);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: var(--copper);
+}
+
+h1 {
+  font-family: var(--display);
+  font-weight: 500;
+  font-style: italic;
+  font-size: clamp(36px, 8vw, 52px);
+  line-height: 1.0;
+  color: var(--forest-ink);
+  margin-bottom: 8px;
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: clamp(18px, 4vw, 22px);
+  color: var(--moss);
+  margin-bottom: 24px;
+  line-height: 1.3;
+}
+
+.meta {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--steel);
+  padding: 14px 0;
+  border-top: 1px solid var(--steel-light);
+  border-bottom: 1px solid var(--steel-light);
+  margin-bottom: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+.meta strong {
+  color: var(--forest);
+  font-weight: 700;
+}
+
+/* =========== QUICK REFERENCE CARD (always-visible numbers) =========== */
+.cheatsheet {
+  background: var(--parchment-warm);
+  border: 1px solid var(--copper-line);
+  border-left: 3px solid var(--copper);
+  padding: 18px 20px;
+  margin-bottom: 32px;
+  position: relative;
+}
+.cheatsheet-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--copper-deep);
+  margin-bottom: 12px;
+}
+.cheatsheet h3 {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 22px;
+  color: var(--forest-ink);
+  margin-bottom: 14px;
+  line-height: 1.1;
+}
+.cheatsheet-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 16px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--moss);
+}
+.cheatsheet-grid b {
+  color: var(--forest);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  font-size: 13px;
+}
+
+/* =========== SECTION HEADERS — visual dividers, not heavy =========== */
+.section-divider {
+  margin: 40px 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.section-divider::before, .section-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--copper-line);
+}
+.section-divider span {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--copper-deep);
+}
+
+/* =========== STEP CARDS =========== */
+.step {
+  margin-bottom: 28px;
+  padding-bottom: 28px;
+  border-bottom: 1px dotted var(--steel-light);
+}
+.step:last-of-type { border-bottom: none; }
+
+.step-tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--copper);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.step h2 {
+  font-family: var(--display);
+  font-weight: 500;
+  font-style: italic;
+  font-size: clamp(24px, 5vw, 32px);
+  color: var(--forest-ink);
+  margin-bottom: 14px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.step p {
+  margin-bottom: 12px;
+  color: var(--forest);
+}
+
+/* Say-this block — the words John actually uses */
+.say {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--forest);
+  padding: 14px 18px;
+  border-left: 3px solid var(--copper);
+  background: rgba(184,115,51,0.06);
+  margin: 10px 0 12px;
+  border-radius: 0 4px 4px 0;
+}
+.say::before {
+  content: "say:";
+  display: block;
+  font-family: var(--mono);
+  font-style: normal;
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  color: var(--copper-deep);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+/* Point-at block — what to gesture to on screen */
+.pointat {
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--moss);
+  padding: 10px 14px;
+  background: var(--parchment-deep);
+  border: 1px solid var(--steel-light);
+  margin: 8px 0 14px;
+}
+.pointat::before {
+  content: "point at:";
+  display: block;
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  color: var(--copper-deep);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  font-weight: 700;
+}
+
+/* Inline number callouts */
+b.num {
+  font-family: var(--mono);
+  color: var(--forest);
+  font-weight: 700;
+  font-size: 0.95em;
+  letter-spacing: 0.02em;
+}
+
+/* Lists */
+ul, ol {
+  margin: 8px 0 14px 0;
+  padding-left: 22px;
+}
+li {
+  margin-bottom: 6px;
+  color: var(--forest);
+}
+ul.tight li { margin-bottom: 3px; }
+
+/* Two-column do/don't */
+.dodonts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 14px 0;
+}
+@media (max-width: 600px) {
+  .dodonts { grid-template-columns: 1fr; gap: 12px; }
+}
+.dodonts > div {
+  background: var(--parchment-warm);
+  border: 1px solid var(--steel-light);
+  padding: 14px 16px;
+}
+.dodonts .do { border-left: 3px solid var(--sage); }
+.dodonts .dont { border-left: 3px solid var(--warning); }
+.dodonts h4 {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+.dodonts .do h4 { color: var(--sage); }
+.dodonts .dont h4 { color: var(--warning); }
+.dodonts ul {
+  padding-left: 16px;
+  font-size: 14px;
+  font-style: italic;
+  line-height: 1.4;
+}
+.dodonts li { margin-bottom: 4px; }
+
+/* Troubleshoot table — turned into stacked cards for mobile */
+.trouble {
+  margin: 14px 0;
+}
+.trouble-row {
+  background: var(--parchment-warm);
+  border: 1px solid var(--steel-light);
+  border-left: 2px solid var(--warning);
+  padding: 12px 14px;
+  margin-bottom: 8px;
+}
+.trouble-problem {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--warning);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.trouble-fix {
+  font-style: italic;
+  font-size: 15px;
+  color: var(--forest);
+  line-height: 1.45;
+}
+
+/* Close box */
+.close {
+  background: var(--parchment-deep);
+  border: 1px solid var(--copper-line);
+  padding: 22px 22px 20px;
+  margin: 32px 0;
+  position: relative;
+}
+.close::before {
+  content: "the close";
+  position: absolute;
+  top: -8px;
+  left: 20px;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  background: var(--parchment);
+  padding: 2px 8px;
+  color: var(--copper-deep);
+  font-weight: 700;
+}
+
+/* Foot */
+.foot {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--steel-light);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--steel);
+  text-align: center;
+}
+.foot .mantra {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--moss);
+  text-transform: none;
+  letter-spacing: 0;
+  margin-top: 6px;
+}
+
+/* Print styles */
+@media print {
+  body { background: white; padding: 12px; }
+  .step { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<div class="eyebrow">Demo to Doctor · 2026-05-28</div>
+<h1>John's Field Brief</h1>
+<p class="subtitle">Walk the doctor through the platform. Twelve minutes. Big to small.</p>
+
+<div class="meta">
+  <span><strong>Where</strong> Phone or laptop</span>
+  <span><strong>Start at</strong> the Walkthrough page</span>
+  <span><strong>No login needed</strong></span>
+</div>
+
+<!-- ===== QUICK-REFERENCE CHEATSHEET ===== -->
+<div class="cheatsheet">
+  <div class="cheatsheet-label">Numbers to remember</div>
+  <h3>The Marin demo project</h3>
+  <div class="cheatsheet-grid">
+    <span>Type</span>          <b>4BR/3BA modern farmhouse</b>
+    <span>Size</span>          <b>4,000 sqft</b>
+    <span>Location</span>      <b>Marin County, CA</b>
+    <span>Total budget</span>  <b>$1.65M</b>
+    <span>Spent</span>         <b>$312K</b>
+    <span>Committed</span>     <b>$186K</b>
+    <span>Remaining</span>     <b>$1.15M</b>
+    <span>Timeline</span>      <b>37 weeks</b>
+    <span>Current stage</span> <b>Build (42%)</b>
+    <span>Family</span>        <b>The Harwells</b>
+  </div>
+</div>
+
+<!-- ===== SETUP ===== -->
+<div class="section-divider"><span>Setup</span></div>
+
+<ul class="tight">
+  <li>Open this script on your phone (so you can glance at it).</li>
+  <li>Open <b>frontiermap.theknowledgegardens.com/walkthrough.html</b> on your laptop — that's your control desk.</li>
+  <li>Phone or tablet works if the doctor wants to see it on their device. Demo is built mobile-first.</li>
+  <li>No login needed. The demo project is publicly viewable.</li>
+</ul>
+
+<!-- ===== SCREEN 00 — THE COLD OPEN ===== -->
+<div class="section-divider"><span>Screen 00 · the cold open</span></div>
+
+<div class="step">
+  <div class="step-tag">Screen 00 · 60 seconds · play first</div>
+  <h2>The Descent</h2>
+  <p>OPEN COLD on <a href="/john/descent" target="_blank" rel="noopener" style="color: var(--copper-deep); text-decoration-color: var(--copper-line); text-underline-offset: 3px;"><b class="num">/john/descent</b></a> — let it breathe ~60 seconds, click through 2–3 depths, land on the core, then hit <em>"Explore the Frontier Map."</em></p>
+</div>
+
+<!-- ===== STEP 1 — OPENING ===== -->
+<div class="section-divider"><span>The demo — 4 cards on the walkthrough page</span></div>
+
+<div class="step">
+  <div class="step-tag">Card 01 · 60 seconds</div>
+  <h2>The Frontier</h2>
+  <p>Click Card 01 on the walkthrough. A new tab opens to the Frontier Map.</p>
+
+  <div class="say">
+    One architecture, four lanes, three surfaces, one self-improving knowledge graph — across <b>fifty-nine domains</b>. Three already shipping. Eight in build. <em>The pattern is the moat.</em>
+  </div>
+
+  <div class="pointat">
+    The four-layer count near the top — 3 Deployed, 8 Building, 9 Scoped, 39 Frontier. Scroll once. Don't read all the cards. The doctor just needs to feel the scale.
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-tag">Card 02 · 90 seconds</div>
+  <h2>The Operating System</h2>
+  <p>Back to the walkthrough page. Click Card 02. Opens the KG OS page.</p>
+
+  <div class="say">
+    The platform <b>improves itself in public</b>. Every garden ingests its source data on a domain cadence. Every claim has a freshness stamp. <em>We get more right every week — that's the moat in the AI era.</em>
+  </div>
+
+  <div class="pointat">
+    The Moat statement at the top + the RSI Heartbeat pulse. Scroll to the architecture diagram (4 lanes × 3 surfaces × 1 graph). Skip "Pattern Language" and "Stance Card" unless asked.
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-tag">Card 03 · 45 seconds</div>
+  <h2>The Builder's Killer App</h2>
+  <p>Back to walkthrough. Click Card 03. Opens builders.theknowledgegardens.com/intro.</p>
+
+  <div class="say">
+    Construction funds the meaning gardens. <b>$17 trillion industry</b>, broken software, every contractor we talk to is starving for this. Seven stages — <em>Size Up through Reflect</em> — and we're picking partners right now.
+  </div>
+
+  <div class="pointat">
+    The hammer-with-roots plate (industrial × organic — that's the philosophy in one image). Scroll past the seven stages. Don't dwell — the live build is one card away.
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-tag">Card 04 · 4 to 6 minutes</div>
+  <h2>Marin Farmhouse — live</h2>
+  <p>Back to walkthrough. Click Card 04. Lands on the Killer App at the Size Up stage.</p>
+
+  <div class="say">
+    Four thousand square feet for the Harwell family. <b>$1.65M total · $312K spent · $1.15M remaining</b>. 37-week timeline. Build at 42% — framing inspection just passed. <em>Plan and Build are the functional heroes — real Claude calls for code lookup, real voice-to-database for the field report.</em>
+  </div>
+
+  <div class="pointat">
+    The top ribbon — same number visible everywhere you go. The sticky primary action button at the bottom of every stage walks the journey end to end. The Pro toggle (top-right) flips foreman vernacular to code citations. Adapt/Collect/Reflect carry honest "alpha — coming soon" pills.
+  </div>
+
+  <p style="margin-top: 16px"><b>Walk all seven stages quickly</b> — use the sticky button at the bottom of each stage, OR click the rings in the top ribbon. Don't read everything. The shape is the point.</p>
+
+  <ol class="tight">
+    <li><b>Size Up</b> — <em>"Where every build starts. What is it, where, how big, ballpark?"</em></li>
+    <li><b>Lock</b> — <em>"Scope locked. Budget baseline. Client e-signs."</em></li>
+    <li><b>Plan</b> — <em>"Phases. Codes pulled inline. 37-week timeline. Insight: running framing + rough trades concurrently saves 3 weeks and $28,500."</em></li>
+    <li><b>Build</b> — <em>"Where the work happens. Where most software loses contractors. We keep them in by making this the easiest screen, not the most cluttered."</em></li>
+    <li><b>Adapt</b> — <em>"Change orders. Pay apps. Where money usually leaks. We make this the place changes become billable."</em></li>
+    <li><b>Collect</b> — <em>"Draws. Lien releases. Closeout."</em></li>
+    <li><b>Reflect</b> — <em>"Lessons captured. Fed back. Each project ships the platform smarter for the next one."</em></li>
+  </ol>
+</div>
+
+<!-- ===== BREADTH TALKING POINTS (optional, use as needed) ===== -->
+<div class="section-divider"><span>Breadth — use between stages if there's time</span></div>
+
+<div class="step">
+  <h2>"Who we serve"</h2>
+
+  <p><b>Geography.</b> California, Nevada, Arizona, Texas, Florida out of the gate. Jurisdiction-aware — local building department rules live inside the platform, not in PDFs.</p>
+
+  <p><b>Trades.</b> GCs, roofing, HVAC, plumbing, electrical, low-voltage (AV, alarm), solar, finishing trades. Each gets its own line items and contract templates.</p>
+
+  <p><b>Scale.</b> Same operating system, complexity exposed to taste:</p>
+  <ul class="tight">
+    <li><b>Micro</b> — kitchen remodel, DIY (Plain Speak toggle hides jargon)</li>
+    <li><b>Mid</b> — 1,800–4,000 sqft custom homes (like Marin)</li>
+    <li><b>Macro</b> — developers running 400–1,200 unit tracks</li>
+    <li><b>Mega</b> — 42+ floor towers, data centers (manual fallback branches, deep variables)</li>
+  </ul>
+
+  <div class="say">
+    Same operating system, different complexity exposed. A homeowner remodeling a kitchen and a developer running a 1,000-unit project see the same platform — the UI scales, the data model is the same. <em>That's what makes this a platform and not just a contractor tool.</em>
+  </div>
+</div>
+
+<!-- ===== THE CLOSE ===== -->
+<div class="close">
+  <h2 style="margin-bottom: 8px;">The first fifty.</h2>
+  <p style="font-style: italic; color: var(--moss); margin-bottom: 14px;">Partners, not customers.</p>
+
+  <div class="say" style="margin: 0 0 14px;">
+    We're not launching to the general market yet. We're picking ~50 contractors as design partners — brand ambassadors. <b>Lower pricing in perpetuity</b>, in exchange for shaping what ships next, anonymized build data, and being named launch partners when we open broadly.
+  </div>
+
+  <p><b>The target:</b> contractors running <b class="num">$5M–$20M / yr</b> of custom residential. Saves them 6–10 hours a week and meaningfully cuts change-order leakage.</p>
+
+  <p style="font-style: italic; color: var(--moss); margin-top: 12px;">"If you know one — please introduce us."</p>
+</div>
+
+<!-- ===== DO / DON'T ===== -->
+<div class="section-divider"><span>Vocabulary</span></div>
+
+<div class="dodonts">
+  <div class="do">
+    <h4>✓ Do say</h4>
+    <ul>
+      <li>"Minimum Lovable Product"</li>
+      <li>"We're shipping fixes this morning."</li>
+      <li>"The platform learns from every project."</li>
+      <li>"Partners, not customers."</li>
+      <li>"Let me get Chilly to answer that."</li>
+    </ul>
+  </div>
+  <div class="dont">
+    <h4>✗ Don't say</h4>
+    <ul>
+      <li>"It's just an MVP."</li>
+      <li>"It might be buggy."</li>
+      <li>"I'm not sure."</li>
+      <li>"CRM" — we call it the Pipeline.</li>
+      <li>Anything you'd bluff.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== TROUBLESHOOTING ===== -->
+<div class="section-divider"><span>If something breaks</span></div>
+
+<div class="trouble">
+  <div class="trouble-row">
+    <div class="trouble-problem">Page won't load</div>
+    <div class="trouble-fix">Refresh once. If still broken, go back to the walkthrough page and try another card.</div>
+  </div>
+  <div class="trouble-row">
+    <div class="trouble-problem">$NaN or $0 or blank number</div>
+    <div class="trouble-fix">Acknowledge it briefly: <em>"We're literally shipping fixes this morning."</em> Move on. Don't dwell.</div>
+  </div>
+  <div class="trouble-row">
+    <div class="trouble-problem">A button does nothing</div>
+    <div class="trouble-fix">Go back to the walkthrough page (your control desk) and click the next card from there.</div>
+  </div>
+  <div class="trouble-row">
+    <div class="trouble-problem">Doctor asks something technical</div>
+    <div class="trouble-fix"><em>"Good question — let me get Chilly to answer that. I want you to have the real answer."</em></div>
+  </div>
+  <div class="trouble-row">
+    <div class="trouble-problem">You lose your place</div>
+    <div class="trouble-fix">Open the walkthrough page. The cards are numbered. Pick up where you left off.</div>
+  </div>
+</div>
+
+<!-- ===== AFTER ===== -->
+<div class="section-divider"><span>After the demo · text Chilly</span></div>
+
+<ul class="tight">
+  <li>How it went (one sentence)</li>
+  <li>Doctor's reaction (one sentence)</li>
+  <li>Anyone they want to introduce you to</li>
+  <li>Any question you couldn't answer</li>
+</ul>
+
+<div class="foot">
+  <div>Field Brief · v1 · 2026-05-28</div>
+  <div class="mantra">Money gardens fund meaning gardens.</div>
+</div>
+
+</body>
+</html>
