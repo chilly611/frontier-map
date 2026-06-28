@@ -10,7 +10,7 @@ John's field brief.
 
 | Route | File |
 |---|---|
-| `/` | `index.html` — The Frontier 59 (canonical 59-garden roster) |
+| `/` | `index.html` — The Frontier 59 (canonical 59-garden roster) + Layer 00, the growth-edge meta-garden **RDKG · The Meristem** (R&D & foresight; not counted in the 59) |
 | `/walkthrough` | `walkthrough.html` — "Four screens. One conversation." |
 | `/john` | `john.html` — John's Field Brief / demo script |
 | `/john/descent` | `john/descent.html` — descent intro |

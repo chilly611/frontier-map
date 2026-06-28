@@ -4,6 +4,7 @@ The Frontier 59 is the canonical roster of all gardens in The Knowledge Gardens
 umbrella platform. One architecture deployed across 59 domains where knowledge
 is fragmented and verification is non-negotiable.
 
+- Growth edge (meta, +1, not counted in the 59): RDKG — The Meristem (rd.theknowledgegardens.com) — the R&D & foresight garden; internal-first / gated; turns every garden's verified knowledge into signals, theses and bets that graduate into the gardens; surfaces: Specimen Cabinet, Bet Board, Orrery of Futures
 - Deployed (3): OKG (orchids), BKG (builders), TKG (toxicology)
 - Building (8): HKG (health), MKG (Marker biomarkers), PKG (Parenting), FshKG (Fashion), VanKG (Vanilla — Ecuagenera partnership), NMK (NatureMark POD commerce), CulKG (Cultivar nursery + robotics), ResKG (Resale & Vintage)
 - Industry-Scoped post-seed (9): LKG, EdKG, FKG, AgKG, EKG, REKG, PhKG, IKG, GKG
