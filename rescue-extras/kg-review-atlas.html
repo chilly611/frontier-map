@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Atlas · Knowledge Gardens Review Desk</title>
+<meta name="description" content="Every live Knowledge Gardens destination — clickable, branded, and filterable by who needs to review what.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   THE ATLAS — the review control desk
+   Brand sibling of walkthrough.theknowledgegardens.com
+   Parchment + copper + forest-ink · Cormorant Garamond + Space Mono
+   Signature: the Lens Selector — light up who reviews what
+   ============================================================ */
+
+:root {
+  --parchment:      #F5F0E8;
+  --parchment-deep: #EFE8DC;
+  --parchment-warm: #F8F3EB;
+
+  --copper:         #B87333;
+  --copper-deep:    #8E5524;
+  --copper-soft:    rgba(184, 115, 51, 0.18);
+  --copper-line:    rgba(184, 115, 51, 0.35);
+
+  --steel:          #71797E;
+  --steel-light:    #A8ADB1;
+
+  --forest-ink:     #0F2419;
+  --forest:         #1A3A2E;
+  --moss:           #3C5A4A;
+  --sage:           #5A7561;
+
+  --warning:        #8B2A1F;
+  --crimson:        #A03A4C;
+  --gold:           #C9A84C;
+
+  --display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --mono:    'Space Mono', 'Courier New', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--display);
+  background: var(--parchment);
+  color: var(--forest-ink);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(184,115,51,.05) 0%, transparent 35%),
+    radial-gradient(circle at 88% 92%, rgba(26,58,46,.06) 0%, transparent 40%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='2' seed='3'/><feColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .12 0 0 0 .04 0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+}
+.mono { font-family: var(--mono); }
+
+.page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 52px 32px 96px;
+  position: relative;
+}
+.page::before, .page::after {
+  content: "";
+  position: absolute;
+  width: 48px; height: 48px;
+  border: 1px solid var(--copper-line);
+  pointer-events: none;
+}
+.page::before { top: 24px; left: 20px; border-right: none; border-bottom: none; }
+.page::after  { bottom: 60px; right: 20px; border-left: none; border-top: none; }
+
+/* =========== SEAL =========== */
+.seal-frame { position: relative; width: 116px; height: 116px; }
+.seal-frame::before, .seal-frame::after {
+  content: ""; position: absolute; width: 12px; height: 12px;
+  border: 1px solid var(--copper); pointer-events: none; z-index: 2;
+}
+.seal-frame::before { top: -4px; left: -4px; border-right: none; border-bottom: none; }
+.seal-frame::after  { bottom: -4px; right: -4px; border-left: none; border-top: none; }
+.seal {
+  display: block; width: 116px; height: 116px;
+  object-fit: cover; border-radius: 3px;
+  border: 1px solid var(--copper-line);
+  background: var(--parchment-deep);
+  box-shadow: 0 6px 18px rgba(26,58,46,.14);
+}
+
+/* =========== COMPASS =========== */
+.compass {
+  position: absolute;
+  top: 32px; right: 14px;
+  width: 80px; height: 80px;
+  opacity: .5;
+}
+@media (max-width: 760px) { .compass { display: none; } }
+
+/* =========== HERO =========== */
+.hero {
+  display: grid;
+  grid-template-columns: 116px 1fr;
+  gap: 28px;
+  align-items: center;
+  padding: 28px 0 30px;
+  border-bottom: 1px solid var(--steel-light);
+  position: relative;
+}
+@media (max-width: 640px) { .hero { grid-template-columns: 1fr; gap: 16px; } }
+
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-family: var(--mono); font-size: 11px; letter-spacing: .22em;
+  color: var(--copper-deep); text-transform: uppercase; margin-bottom: 14px;
+}
+.eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--copper); }
+
+.hero h1 {
+  font-family: var(--display);
+  font-weight: 500; font-style: italic;
+  font-size: clamp(40px, 6.5vw, 76px);
+  line-height: .98; color: var(--forest-ink); letter-spacing: -.02em;
+  margin-bottom: 14px;
+}
+.hero h1 .reg { font-style: normal; color: var(--copper); }
+.tagline {
+  font-size: 19px; line-height: 1.45; color: var(--moss); max-width: 680px; margin-bottom: 20px;
+}
+.tagline em { color: var(--forest); font-style: italic; }
+
+.meta-strip {
+  display: flex; flex-wrap: wrap; gap: 14px 32px;
+  font-family: var(--mono); font-size: 10.5px; color: var(--steel);
+  text-transform: uppercase; letter-spacing: .14em;
+}
+.meta-strip strong { color: var(--forest); font-weight: 700; margin-right: 6px; }
+
+/* =========== LENS SELECTOR (signature) =========== */
+.lens-wrap { margin: 40px 0 8px; }
+.lens-label {
+  font-family: var(--mono); font-size: 11px; letter-spacing: .22em;
+  color: var(--copper-deep); text-transform: uppercase; margin-bottom: 14px;
+  display: flex; align-items: center; gap: 14px;
+}
+.lens-label::after { content: ""; flex: 1; height: 1px; background: var(--copper-line); }
+
+.lens-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.lens {
+  font-family: var(--mono); font-size: 11px; letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 8px 14px;
+  background: var(--parchment-warm);
+  border: 1px solid var(--steel-light);
+  color: var(--moss);
+  cursor: pointer;
+  transition: all .18s cubic-bezier(0.22,0.61,0.36,1);
+}
+.lens:hover { border-color: var(--copper); color: var(--forest); }
+.lens:focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; }
+.lens[aria-pressed="true"] {
+  background: var(--forest); color: var(--parchment); border-color: var(--forest);
+}
+
+.lens-note {
+  margin-top: 16px; min-height: 22px;
+  font-family: var(--display); font-style: italic; font-size: 16px; color: var(--forest);
+  padding-left: 14px; border-left: 2px solid var(--copper);
+  transition: opacity .2s;
+}
+.lens-note .who {
+  font-family: var(--mono); font-style: normal; font-size: 10px; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--copper-deep); margin-right: 10px;
+}
+
+/* =========== TIERS + DIVIDERS =========== */
+.tier { margin-top: 40px; transition: opacity .25s; }
+.tier.tier-dimmed { opacity: .28; }
+.divider {
+  margin: 0 0 22px; display: flex; align-items: baseline; gap: 16px;
+  font-family: var(--mono); font-size: 11px; color: var(--copper-deep);
+  letter-spacing: .22em; text-transform: uppercase;
+}
+.divider .roman { color: var(--copper); font-weight: 700; }
+.divider .sub { color: var(--steel); letter-spacing: .1em; font-size: 10px; flex: 1; }
+.divider::after { content: ""; flex: 0 0 0; }
+
+/* =========== CARD GRID =========== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+@media (max-width: 980px) { .grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+
+.card {
+  position: relative;
+  display: flex; flex-direction: column;
+  background: var(--parchment-warm);
+  border: 1px solid var(--steel-light);
+  border-left: 3px solid var(--copper);
+  text-decoration: none; color: inherit;
+  padding: 20px 20px 16px;
+  min-height: 196px;
+  transition: transform .22s cubic-bezier(0.22,0.61,0.36,1),
+              box-shadow .22s, border-color .22s, background .22s, opacity .25s, filter .25s;
+}
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(26,58,46,.13);
+  border-color: var(--forest);
+  border-left-color: var(--copper);
+  background: var(--parchment-deep);
+}
+.card:focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; }
+.card-corner { position: absolute; width: 9px; height: 9px; border: 1px solid var(--copper); pointer-events: none; }
+.card-corner.tl { top: -1px; left: -1px; border-right: none; border-bottom: none; }
+.card-corner.br { bottom: -1px; right: -1px; border-left: none; border-top: none; }
+
+.card.dimmed { opacity: .18; filter: grayscale(.4); }
+.card.lens-on { border-left-color: var(--gold); box-shadow: 0 0 0 1px var(--copper-soft); }
+
+.c-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+.c-status {
+  font-family: var(--mono); font-size: 9px; letter-spacing: .16em; text-transform: uppercase;
+  padding: 3px 8px; border: 1px solid var(--copper-line); color: var(--copper-deep);
+  white-space: nowrap;
+}
+.c-status.done  { color: var(--sage);    border-color: rgba(90,117,97,.5); }
+.c-status.hero  { color: var(--copper-deep); border-color: var(--copper); background: var(--copper-soft); }
+.c-status.alpha { color: var(--steel); border-color: var(--steel-light); }
+.c-status.verify{ color: var(--crimson); border-color: rgba(160,58,76,.4); }
+
+.c-name { font-family: var(--display); font-weight: 600; font-size: 25px; line-height: 1.04; color: var(--forest-ink); letter-spacing: -.01em; }
+.c-name em { font-style: italic; color: var(--forest); }
+
+.c-leads { font-family: var(--display); font-size: 15px; line-height: 1.4; color: var(--moss); margin: 8px 0 4px; }
+.c-why {
+  font-family: var(--display); font-style: italic; font-size: 14px; line-height: 1.4;
+  color: var(--forest); margin-bottom: 12px; flex-grow: 1;
+}
+.c-why::before {
+  content: "why"; display: inline-block; font-family: var(--mono); font-style: normal;
+  font-size: 8px; letter-spacing: .2em; color: var(--copper-deep); text-transform: uppercase; margin-right: 7px;
+  vertical-align: 1px;
+}
+
+.c-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 10px; border-top: 1px dotted var(--steel-light); }
+.c-url { font-family: var(--mono); font-size: 9.5px; color: var(--steel); letter-spacing: .02em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.c-open { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--copper-deep); white-space: nowrap; }
+.card:hover .c-open { color: var(--forest); }
+.c-open .arrow { transition: transform .2s; display: inline-block; }
+.card:hover .c-open .arrow { transform: translateX(3px); }
+
+.c-lenses { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 10px; }
+.tag {
+  font-family: var(--mono); font-size: 8px; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--steel); padding: 2px 6px; border: 1px solid var(--steel-light);
+}
+
+/* span-2 feature card (the conservatory) */
+.card.feature { grid-column: span 2; }
+@media (max-width: 600px) { .card.feature { grid-column: span 1; } }
+.card.feature .c-name { font-size: 32px; }
+
+/* =========== STAGE LADDER =========== */
+.ladder-intro { font-family: var(--display); font-style: italic; font-size: 15px; color: var(--moss); margin: -6px 0 16px; }
+.ladder { display: flex; flex-wrap: wrap; gap: 8px; }
+.stage {
+  flex: 1 1 120px; min-width: 116px;
+  display: flex; flex-direction: column; gap: 3px;
+  background: var(--parchment-warm); border: 1px solid var(--steel-light);
+  border-top: 3px solid var(--steel-light);
+  padding: 12px 12px 11px; text-decoration: none; color: inherit;
+  transition: transform .18s, box-shadow .18s, border-color .18s, background .18s;
+}
+.stage:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(26,58,46,.1); border-color: var(--forest); background: var(--parchment-deep); }
+.stage:focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; }
+.stage.done  { border-top-color: var(--sage); }
+.stage.hero  { border-top-color: var(--copper); }
+.stage.alpha { border-top-color: var(--steel-light); }
+.stage-num  { font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--copper-deep); letter-spacing: .1em; }
+.stage-name { font-family: var(--display); font-weight: 600; font-size: 19px; color: var(--forest-ink); line-height: 1; }
+.stage-meta { font-family: var(--mono); font-size: 8.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--steel); }
+.stage.hero .stage-meta { color: var(--copper-deep); }
+
+/* =========== LEGAL GATE CALLOUT =========== */
+.gate {
+  margin-top: 16px; padding: 16px 18px;
+  background: rgba(160,58,76,.05); border: 1px solid rgba(160,58,76,.3); border-left: 3px solid var(--crimson);
+  display: flex; gap: 14px; align-items: flex-start;
+  transition: opacity .25s, filter .25s;
+}
+.gate.dimmed { opacity: .2; filter: grayscale(.4); }
+.gate .gate-tag { font-family: var(--mono); font-size: 9px; letter-spacing: .18em; text-transform: uppercase; color: var(--crimson); white-space: nowrap; padding-top: 2px; }
+.gate .gate-body { font-family: var(--display); font-size: 15px; color: var(--forest); line-height: 1.45; }
+.gate .gate-body em { font-style: italic; color: var(--crimson); }
+
+/* =========== REPOS =========== */
+.repos { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+@media (max-width: 760px) { .repos { grid-template-columns: 1fr; } }
+.repo {
+  display: flex; flex-direction: column; gap: 4px;
+  background: var(--forest-ink); border: 1px solid var(--forest);
+  padding: 14px 16px; text-decoration: none;
+  transition: transform .18s, box-shadow .18s;
+}
+.repo:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15,36,25,.3); }
+.repo:focus-visible { outline: 2px solid var(--copper); outline-offset: 2px; }
+.repo-name { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--parchment); letter-spacing: .04em; }
+.repo-desc { font-family: var(--mono); font-size: 9px; color: var(--steel-light); letter-spacing: .06em; }
+
+/* =========== OPEN ITEMS =========== */
+.notes { margin-top: 44px; padding: 24px 26px; background: var(--parchment-warm); border: 1px solid var(--steel-light); }
+.notes h3 { font-family: var(--mono); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--copper-deep); margin-bottom: 14px; }
+.notes ol { list-style: none; counter-reset: n; }
+.notes li {
+  counter-increment: n; position: relative; padding: 9px 0 9px 36px;
+  font-family: var(--display); font-size: 15.5px; color: var(--forest); line-height: 1.45;
+  border-bottom: 1px dotted var(--steel-light);
+}
+.notes li:last-child { border-bottom: none; }
+.notes li::before {
+  content: counter(n,decimal-leading-zero); position: absolute; left: 0; top: 11px;
+  font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--copper);
+}
+.notes li b { font-weight: 600; color: var(--forest-ink); }
+.notes code { font-family: var(--mono); font-size: 12px; color: var(--copper-deep); background: var(--parchment-deep); padding: 1px 6px; }
+
+/* =========== FOOT =========== */
+.foot { margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--steel-light); display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; align-items: center; }
+.foot .mono { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--steel); }
+.foot .reset {
+  font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--copper-deep); background: none; border: 1px solid var(--copper-line); padding: 7px 13px; cursor: pointer;
+  transition: all .18s;
+}
+.foot .reset:hover { background: var(--copper); color: var(--parchment); border-color: var(--copper); }
+
+/* =========== FADE-UP =========== */
+.fade-up { opacity: 0; transform: translateY(14px); animation: fadeUp .6s cubic-bezier(0.22,0.61,0.36,1) forwards; }
+@keyframes fadeUp { to { opacity: 1; transform: none; } }
+.d1{animation-delay:.05s}.d2{animation-delay:.12s}.d3{animation-delay:.2s}.d4{animation-delay:.3s}.d5{animation-delay:.4s}.d6{animation-delay:.5s}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up { animation: none; opacity: 1; transform: none; }
+  .seal { animation: none; }
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+
+  <!-- compass -->
+  <svg class="compass" viewBox="0 0 100 100" aria-hidden="true">
+    <circle cx="50" cy="50" r="44" fill="none" stroke="#71797E" stroke-width=".6"/>
+    <circle cx="50" cy="50" r="36" fill="none" stroke="#71797E" stroke-width=".4" stroke-dasharray="2 2"/>
+    <circle cx="50" cy="50" r="2" fill="#8B2A1F"/>
+    <path d="M50 8 L54 50 L50 92 L46 50 Z" fill="#1A3A2E" opacity=".75"/>
+    <path d="M8 50 L50 46 L92 50 L50 54 Z" fill="#B87333" opacity=".55"/>
+    <text x="50" y="6" text-anchor="middle" font-family="Space Mono" font-size="5" fill="#1A3A2E">N</text>
+    <text x="50" y="98" text-anchor="middle" font-family="Space Mono" font-size="5" fill="#1A3A2E">S</text>
+    <text x="2" y="52" text-anchor="middle" font-family="Space Mono" font-size="5" fill="#1A3A2E">W</text>
+    <text x="98" y="52" text-anchor="middle" font-family="Space Mono" font-size="5" fill="#1A3A2E">E</text>
+  </svg>
+
+  <!-- ============ HERO ============ -->
+  <header class="hero">
+    <div class="fade-up d1 seal-frame">
+      <video class="seal" autoplay loop muted playsinline
+             poster="/atlas/emblem-poster.jpg"
+             role="img" aria-label="The Knowledge Gardens — animated botanical plate">
+        <source src="/atlas/emblem.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="fade-up d2">
+      <div class="eyebrow">The Atlas · a review desk</div>
+      <h1>Every <span class="reg">door</span>,<br>one map.</h1>
+      <p class="tagline">
+        Big to small — <em>the strategy</em> → <em>the product</em> → <em>the pattern</em>.
+        Every link is live and opens in a new tab. Pick a reviewer below and the map shows only what they need to see.
+      </p>
+      <div class="meta-strip">
+        <span><strong>For</strong> the team walkthrough</span>
+        <span><strong>Updated</strong> 17 Jun 2026</span>
+        <span><strong>Login</strong> not needed for most</span>
+        <span><strong>Tip</strong> open links fresh, not via Back</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ LENS SELECTOR ============ -->
+  <section class="lens-wrap fade-up d3" aria-label="Filter destinations by reviewer">
+    <div class="lens-label">Who's reviewing?</div>
+    <div class="lens-row" id="lensRow" role="group" aria-label="Reviewer lenses">
+      <button class="lens" data-lens="all"        aria-pressed="true">All</button>
+      <button class="lens" data-lens="investor"   aria-pressed="false">Investor</button>
+      <button class="lens" data-lens="contractor" aria-pressed="false">Contractor</button>
+      <button class="lens" data-lens="lawyer"      aria-pressed="false">Lawyer</button>
+      <button class="lens" data-lens="ux"          aria-pressed="false">UX</button>
+      <button class="lens" data-lens="marketing"   aria-pressed="false">Marketing</button>
+      <button class="lens" data-lens="ops"         aria-pressed="false">Operations</button>
+      <button class="lens" data-lens="cto"         aria-pressed="false">CTO</button>
+      <button class="lens" data-lens="founder"     aria-pressed="false">Founder</button>
+    </div>
+    <p class="lens-note" id="lensNote"><span class="who">Showing all</span>The full map — twenty-plus live doors across the umbrella, the product, and the sister gardens.</p>
+  </section>
+
+  <!-- ============ TIER I — STRATEGY & UMBRELLA ============ -->
+  <section class="tier fade-up d4" data-tier>
+    <div class="divider"><span class="roman">Folio I</span> The strategy &amp; the umbrella <span class="sub">the big picture · investor + founder</span></div>
+    <div class="grid">
+
+      <a class="card feature" data-card data-lenses="founder investor cto" href="https://decisionconservatory.com/" target="_blank" rel="noopener">
+        <span class="card-corner tl"></span><span class="card-corner br"></span>
+        <div class="c-top"><span class="c-status hero">Strategy room · private</span></div>
+        <div class="c-name">The <em>Decision Conservatory</em></div>
+        <div class="c-leads">One machine, many gardens — five postures, eight rungs of capital, the planting sequence, and the founder decisions, pressed like specimens.</div>
+        <div class="c-why">The room where the next planting gets chosen. The investor + founder strategy surface for the whole enterprise.</div>
+        <div class="c-foot"><span class="c-url">decisionconservatory.com</span><span class="c-open">open <span class="arrow">→</span></span></div>
+        <div class="c-lenses"><span class="tag">Founder</span><span class="tag">Investor</span><span class="tag">CTO</span></div>
+      </a>
+
+      <a class="card" data-card data-lenses="investor marketing" href="https://theknowledgegardens.com" target="_blank" rel="noopener">
+        <span class="card-corner tl"></span><span class="card-corner br"></span>
+        <div class="c-top"><span class="c-status">Front door</span></div>
+        <div class="c-name">The <em>Root Portal</em></div>
+        <div class="c-leads">The umbrella landing page linking every active garden.</div>
+        <div class="c-why">The first impression of the whole enterprise — bigger than construction.</div>
+        <div class="c-foot"><span class="c-url">theknowledgegardens.com</span><span class="c-open">open <span class="arrow">→</span></span></div>
+        <div class="c-lenses"><span class="tag">Investor</span><span class="tag">Marketing</span></div>
+      </a>
+
+      <a class="card" data-card data-lenses="investor marketing cto" href="https://frontiermap.theknowledgegardens.com" target="_blank" rel="noopener">
+        <span class="card-corner tl"></span><span class="card-corner br"></span>
+        <div class="c-top"><span class="c-status">Walkthrough · 01</span></div>
+        <div class="c-name">The <em>Frontier Map</em></div>
+        <div class="c-leads">59 domains across 4 lanes · 3 surfaces · 1 graph (3 deployed, 8 building, 9 scoped, 39 frontier).</div>
+        <div class="c-why">To make the scale felt in 60 seconds. <em>The pattern is the moat.</em></div>
+        <div class="c-foot"><span class="c-url">frontiermap.theknowledgegardens.com</span><span class="c-open">open <span class="arrow">→</span></span></div>
+        <div class="c-lenses"><span class="tag">Investor</span><span class="tag">Marketing</span><span class="tag">CTO</span></div>
+      </a>
+
+      <a class="card" data-card data-lenses="investor cto" href="https://frontiermap.theknowledgegardens.com/theKnowledgeGardensOS" target="_blank" rel="noopener">
+        <span class="card-corner tl"></span><span class="card-corner br"></span>
+        <div class="c-top"><span class="c-status">Walkthrough · 02</span></div>
+        <div class="c-name">The <em>Operating System</em></div>
+        <div class="c-leads">The moat statement, the RSI heartbeat pulse, the 4×3×1 architecture diagram.</div>
+        <div class="c-why">Explains why the pattern works: it improves itself in public, every claim freshness-stamped.</div>
+        <div class="c-foot"><span class="c-url">…/theKnowledgeGardensOS</span><span class="c-open">open <span class="arrow">→</span></span></div>
+        <div class="c-lenses"><span class="tag">Investor</span><span class="tag">CTO</span></div>
+      </a>
+
+      <a class="card" data-card data-lenses="investor" href="https://progressreport.theknowledgegardens.com" target="_blank" rel="noopener">
+        <span class="card-corner tl"></span><span class="card-corner br"></span>
+        <div class="c-top"><span class="c-status verify">Verify current</span></div>
+        <div class="c-name">The <em>Progress Report</em></div>
+        <div class="c-leads">The investor narrative snapshot — what's live, building, and next.</div>
+        <div class="c-why">The forwardable read between meetings. Confirm the numbers are current before sending.</div>
+        <div class="c-foot"><span class="c-url">progressreport.theknowledgegardens.com</span><span class="c-open">open <span class="arrow">→</span></span></div>
+        <div class="c-lenses"><span class="tag">Investor</span></div>
+      </a>
+
+      <a class="card" data-card data-lenses="investor marketing" href="https://descent.theknowledgegardens.com" target="_blank" rel="noopener">
+        <span class="card-corner tl"></span><span class="card-corner br"></span>
+        <div class="c-top"><span class="c-status verify">Sister experience</span></div>
+        <div class="c-name">The <em>Descent</em></div>
+        <div class="c-leads">The cinematic sister experience to the Conservatory.</div>
+        <div class="c-why">The emotional, film-led companion to the strategy room. Confirm it's the version you want shown.</div>
+        <div class="c-foot"><span class="c-url">descent.theknowledgegardens.com</span><span class="c-open">open <span class="arrow">→</span></span></div>
+        <div class="c-lenses"><span class="tag">Investor</span><span class="tag">Marketing</span></div>
+      </a>
+
+      <a class="card" data-card data-lenses="founder investor contractor" href="https://frontiermap.theknowledgegardens.com/walkthrough.html" target="_blank" rel="noopener">
+        <span class="card-corner tl"></span><span class="card-corner br"></span>
+        <div class="c-top"><span class="c-status hero">The control desk</span></div>
+        <div class="c-name">The <em>Walkthrough</em></div>
+        <div class="c-leads">The 4-card guided launchpad — each card opens the next destination in a new tab.</div>
+        <div class="c-why">John's demo control desk. Big-to-small, ~12 minutes, no login. Keep it open while presenting.</div>
+        <div class="c-foot"><span class="c-url">…/walkthrough.html</span><span class="c-open">open <span class="arrow">→</span></span></div>
+        <div class="c-lenses"><span class="tag">Founder</span><span class="tag">Investor</span><span class="tag">Contractor</span></div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ============ TIER II — THE PRODUCT ============ -->
+  <section class="tier fade-up d5" data-tier>
+    <div class="divider"><span class="roman">Folio II</span> The Builder's product <span class="sub">the demo itself · contractor + UX + ops</span></div>
+    <div class="grid">
+
+      <a class="card" data-card data-lenses="founder contractor ops cto" href="https://builders.theknowledgegardens.com" target="_blank" rel="noopener">
+        <span class="card-corner tl"></span><span class="card-corner br"></span>
+        <div class="c-top"><span class="c-status hero">Flagship · live</span></div>
+        <div class="c-name">BKG <em>Main App</em></div>
+        <div class="c-leads">The live operating system for the $17T construction economy.</div>
+        <div class="c-why">The flagship revenue product — the cash engine that funds every other garden.</div>
+        <div class="c-foot"><span class="c-url">builders.theknowledgegardens.com</span><span class="c-open">open <span class="arrow">→</span></span></div>
+        <div class="c-lenses"><span class="tag">Founder</span><span class="tag">Contractor</span><span class="tag">Ops</span><span class="tag">CTO</span></div>
+      </a>
+
+      <a class="card" data-card data-lenses="marketing ux investor" href="https://builders.theknowledgegardens.com/intro" target="_blank" rel="noopener">
+        <span class="card-corner tl"></span><span class="card-corner br"></span>
+        <div class="c-top"><span class="c-status">Walkthrough · 03</span></div>
+        <div class="c-name">The <em>Intro</em></div>
+        <div class="c-leads">"Construction is the cash engine" — the bridge from umbrella to product.</div>
+        <div class="c-why">Hands the story from the platform scale down into the thing people actually pay for.</div>
+        <div class="c-foot"><span class="c-url">builders…/intro</span><span class="c-open">open <span class="arrow">→</span></span></div>
+        <div class="c-lenses"><span class="tag">Marketing</span><span class="tag">UX</span><span class="tag">Investor</span></div>
+      </a>
+
+      <a class="card" data-card data-lenses="ops founder" href="https://builders.theknowledgegardens.com/projects/55730cd3-5225-493d-8b5c-49086d942565" target="_blank" rel="noopener">
+        <span class="card-corner tl"></span><span class="card-corner br"></span>
+        <div class="c-top"><span class="c-status">Safe view</span></div>
+        <div class="c-name">Marin <em>Dashboard</em></div>
+        <div class="c-leads">The canonical project ($1.65M, Build 42%, the Harwells) as a dashboard.</div>
+        <div class="c-why">Reconciles to the same numbers everywhere — a safe full-data view, outside the 7-stage walk.</div>
+        <div class="c-foot"><span class="c-url">builders…/projects/55730cd3…</span><span class="c-open">open <span class="arrow">→</span></span></div>
+        <div class="c-lenses"><span class="tag">Ops</span><span class="tag">Founder</span></div>
+      </a>
+
+      <a class="card" data-card data-lenses="ux contractor marketing" href="https://builders.theknowledgegardens.com/killerapp/dream-studio" target="_blank" rel="noopener">
+        <span class="card-corner tl"></span><span class="card-corner br"></span>
+        <div class="c-top"><span class="c-status verify">Verify live</span></div>
+        <div class="c-name">The <em>Dream Machine</em></div>
+        <div class="c-leads">Describe · Inspire · Sketch · Browse · Oracle · Alchemist · Cosmos · Quest · Genome · Narrator.</div>
+        <div class="c-why">The free imagination engine — the gravity well that pulls dreamers in. Confirm it renders in current herbarium form.</div>
+        <div class="c-foot"><span class="c-url">builders…/dream-studio</span><span class="c-open">open <span class="arrow">→</span></span></div>
+        <div class="c-lenses"><span class="tag">UX</span><span class="tag">Contractor</span><span class="tag">Marketing</span></div>
+      </a>
+
+      <a class="card" data-card data-lenses="cto contractor ux" href="https://builders.theknowledgegardens.com/knowledge" target="_blank" rel="noopener">
+        <span class="card-corner tl"></span><span class="card-corner br"></span>
+        <div class="c-top"><span class="c-status verify">Verify live</span></div>
+        <div class="c-name">The <em>Knowledge Garden</em></div>
+        <div class="c-leads">Browse the structured knowledge base — codes, materials, methods — every entity its own page.</div>
+        <div class="c-why">The moat made visible. The structured base is the product; everything else queries it.</div>
+        <div class="c-foot"><span class="c-url">builders…/knowledge</span><span class="c-open">open <span class="arrow">→</span></span></div>
+        <div class="c-lenses"><span class="tag">CTO</span><span class="tag">Contractor</span><span class="tag">UX</span></div>
+      </a>
+
+      <a class="card" data-card data-lenses="ux marketing investor" href="https://builders.theknowledgegardens.com/presentation" target="_blank" rel="noopener">
+        <span class="card-corner tl"></span><span class="card-corner br"></span>
+        <div class="c-top"><span class="c-status verify">Verify live</span></div>
+        <div class="c-name">The <em>Presentation</em></div>
+        <div class="c-leads">The 14-section interactive product presentation.</div>
+        <div class="c-why">A self-guided in-app pitch for when there's no presenter in the room.</div>
+        <div class="c-foot"><span class="c-url">builders…/presentation</span><span class="c-open">open <span class="arrow">→</span></span></div>
+        <div class="c-lenses"><span class="tag">UX</span><span class="tag">Marketing</span><span class="tag">Investor</span></div>
+      </a>
+
+    </div>
+
+    <!-- seven-stage ladder -->
+    <div class="divider" style="margin-top:34px"><span class="roman">★</span> The seven-stage lifecycle <span class="sub">canonical Marin project · contractor + ops</span></div>
+    <p class="ladder-intro">The paid working core. Plan &amp; Build are the live AI heroes; Adapt → Reflect carry honest "alpha" pills. Each opens the same canonical project.</p>
+    <div class="ladder">
+      <a class="stage done"  href="https://builders.theknowledgegardens.com/killerapp/stages/size-up?project=55730cd3-5225-493d-8b5c-49086d942565" target="_blank" rel="noopener"><span class="stage-num">01</span><span class="stage-name">Size Up</span><span class="stage-meta">100% · done</span></a>
+      <a class="stage done"  href="https://builders.theknowledgegardens.com/killerapp/stages/lock?project=55730cd3-5225-493d-8b5c-49086d942565" target="_blank" rel="noopener"><span class="stage-num">02</span><span class="stage-name">Lock</span><span class="stage-meta">100% · done</span></a>
+      <a class="stage hero"  href="https://builders.theknowledgegardens.com/killerapp/stages/plan?project=55730cd3-5225-493d-8b5c-49086d942565" target="_blank" rel="noopener"><span class="stage-num">03 ★</span><span class="stage-name">Plan</span><span class="stage-meta">85% · hero</span></a>
+      <a class="stage hero"  href="https://builders.theknowledgegardens.com/killerapp/stages/build?project=55730cd3-5225-493d-8b5c-49086d942565" target="_blank" rel="noopener"><span class="stage-num">04 ★</span><span class="stage-name">Build</span><span class="stage-meta">42% · hero · current</span></a>
+      <a class="stage alpha" href="https://builders.theknowledgegardens.com/killerapp/stages/adapt?project=55730cd3-5225-493d-8b5c-49086d942565" target="_blank" rel="noopener"><span class="stage-num">05</span><span class="stage-name">Adapt</span><span class="stage-meta">alpha · stub</span></a>
+      <a class="stage alpha" href="https://builders.theknowledgegardens.com/killerapp/stages/collect?project=55730cd3-5225-493d-8b5c-49086d942565" target="_blank" rel="noopener"><span class="stage-num">06</span><span class="stage-name">Collect</span><span class="stage-meta">alpha · stub</span></a>
+      <a class="stage alpha" href="https://builders.theknowledgegardens.com/killerapp/stages/reflect?project=55730cd3-5225-493d-8b5c-49086d942565" target="_blank" rel="noopener"><span class="stage-num">07</span><span class="stage-name">Reflect</span><span class="stage-meta">alpha · stub</span></a>
+    </div>
+
+    <!-- legal gate -->
+    <div class="gate" data-gate data-lenses="lawyer founder">
+      <span class="gate-tag">Legal gate · Rule 11</span>
+      <span class="gate-body">The contract surfaces in <b>Adapt</b> and <b>Collect</b> (change orders, lien releases, pay apps) <em>cannot be sold until a California construction attorney clears the template pack.</em> No platform-authored contracts go out before counsel sign-off.</span>
+    </div>
+  </section>
+
+  <!-- ============ TIER III — THE PATTERN REPEATS ============ -->
+  <section class="tier fade-up d6" data-tier>
+    <div class="divider"><span class="roman">Folio III</span> The pattern repeats <span class="sub">other live gardens · investor + CTO</span></div>
+    <div class="grid">
+
+      <a class="card" data-card data-lenses="investor cto marketing" href="https://orchids.theknowledgegardens.com" target="_blank" rel="noopener">
+        <span class="card-corner tl"></span><span class="card-corner br"></span>
+        <div class="c-top"><span class="c-status done">Live</span></div>
+        <div class="c-name">Orchid <em>Garden</em></div>
+        <div class="c-leads">The reference-design garden — Victorian naturalism over the same engine.</div>
+        <div class="c-why">Proves the engine is domain-agnostic. The aesthetic template the others learned from.</div>
+        <div class="c-foot"><span class="c-url">orchids.theknowledgegardens.com</span><span class="c-open">open <span class="arrow">→</span></span></div>
+        <div class="c-lenses"><span class="tag">Investor</span><span class="tag">CTO</span><span class="tag">Marketing</span></div>
+      </a>
+
+      <a class="card" data-card data-lenses="investor cto" href="https://toxicology.theknowledgegardens.com" target="_blank" rel="noopener">
+        <span class="card-corner tl"></span><span class="card-corner br"></span>
+        <div class="c-top"><span class="c-status done">Live · the spine</span></div>
+        <div class="c-name">Toxicology <em>Garden</em></div>
+        <div class="c-leads">329 substances + MCP server — the verification layer every other garden consults.</div>
+        <div class="c-why">"Is it safe to make, wear, grow, eat, print, buy?" The thread that runs through the whole umbrella.</div>
+        <div class="c-foot"><span class="c-url">toxicology.theknowledgegardens.com</span><span class="c-open">open <span class="arrow">→</span></span></div>
+        <div class="c-lenses"><span class="tag">Investor</span><span class="tag">CTO</span></div>
+      </a>
+
+      <a class="card" data-card data-lenses="investor cto" href="https://health.theknowledgegardens.com" target="_blank" rel="noopener">
+        <span class="card-corner tl"></span><span class="card-corner br"></span>
+        <div class="c-top"><span class="c-status done">Live</span></div>
+        <div class="c-name">Health <em>Garden</em></div>
+        <div class="c-leads">Provider search, drug explorer, diagnosis lookup, relationship visualization.</div>
+        <div class="c-why">A third live domain — shows the umbrella spanning high-stakes, regulated knowledge.</div>
+        <div class="c-foot"><span class="c-url">health.theknowledgegardens.com</span><span class="c-open">open <span class="arrow">→</span></span></div>
+        <div class="c-lenses"><span class="tag">Investor</span><span class="tag">CTO</span></div>
+      </a>
+
+      <a class="card" data-card data-lenses="marketing contractor" href="https://chilly611.github.io/bkg-killer-app" target="_blank" rel="noopener">
+        <span class="card-corner tl"></span><span class="card-corner br"></span>
+        <div class="c-top"><span class="c-status verify">Standalone demo</span></div>
+        <div class="c-name">Killer App <em>Demo</em></div>
+        <div class="c-leads">A self-contained, no-backend command-center demo.</div>
+        <div class="c-why">A throwaway-safe demo of the command center. May still carry older chrome — brand-check before showing.</div>
+        <div class="c-foot"><span class="c-url">chilly611.github.io/bkg-killer-app</span><span class="c-open">open <span class="arrow">→</span></span></div>
+        <div class="c-lenses"><span class="tag">Marketing</span><span class="tag">Contractor</span></div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ============ REPOS ============ -->
+  <section class="tier fade-up d6" data-tier>
+    <div class="divider"><span class="roman">Folio IV</span> The codebase <span class="sub">CTO due diligence</span></div>
+    <div class="repos">
+      <a class="repo" data-card data-lenses="cto founder" href="https://github.com/chilly611/builders-knowledge-garden" target="_blank" rel="noopener">
+        <span class="repo-name">chilly611/builders-knowledge-garden</span>
+        <span class="repo-desc">BKG main app · public · confidential docs in private repo</span>
+      </a>
+      <a class="repo" data-card data-lenses="cto founder" href="https://github.com/chilly611/hkg" target="_blank" rel="noopener">
+        <span class="repo-name">chilly611/hkg</span>
+        <span class="repo-desc">Health garden frontend</span>
+      </a>
+      <a class="repo" data-card data-lenses="cto founder" href="https://github.com/chilly611/bkg-killer-app" target="_blank" rel="noopener">
+        <span class="repo-name">chilly611/bkg-killer-app</span>
+        <span class="repo-desc">Killer App standalone demo</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ OPEN ITEMS ============ -->
+  <section class="notes fade-up d6">
+    <h3>Before this goes in front of anyone who matters</h3>
+    <ol>
+      <li><b>Verify the "verify live" cards in a real browser</b> on the prod domain — the in-app routes trace to an older preview deployment.</li>
+      <li><b>Mind the Back button.</b> A known P0 can bounce prod deep-links to <code>localhost</code> (ERR_CONNECTION_REFUSED) via Back/Continue. Open links fresh; the Walkthrough's new-tab pattern sidesteps it.</li>
+      <li><b>Brand-drift sweep.</b> Anything still carrying red <code>#E8443A</code>, dark backgrounds, <code>$49</code> pricing, or "CRM" copy needs a pass before investor eyes — current lock is herbarium + <code>$99</code>.</li>
+      <li><b>Legal gate stands.</b> No contract template sells before a CA attorney clears the pack (Rule 11).</li>
+    </ol>
+  </section>
+
+  <!-- ============ FOOT ============ -->
+  <footer class="foot">
+    <span class="mono">The Knowledge Gardens · #aikidotheAI · the atlas v1</span>
+    <button class="reset" id="resetBtn">Reset the map</button>
+  </footer>
+
+</main>
+
+<script>
+(function () {
+  var lensRow  = document.getElementById('lensRow');
+  var note     = document.getElementById('lensNote');
+  var resetBtn = document.getElementById('resetBtn');
+  var cards    = Array.prototype.slice.call(document.querySelectorAll('[data-card]'));
+  var gates    = Array.prototype.slice.call(document.querySelectorAll('[data-gate]'));
+  var tiers    = Array.prototype.slice.call(document.querySelectorAll('[data-tier]'));
+  var buttons  = Array.prototype.slice.call(lensRow.querySelectorAll('.lens'));
+
+  var COPY = {
+    all:        ['Showing all', 'The full map — every live door across the umbrella, the product, and the sister gardens.'],
+    investor:   ['Investor', 'The narrative arc and the moat story. Verify every number is current before it ships.'],
+    contractor: ['Contractor', 'Does the field flow feel real? Capture the $99 reaction with company-size data.'],
+    lawyer:     ['Lawyer', 'Contract templates need counsel sign-off before the first paid sale (Rule 11).'],
+    ux:         ['UX', 'The first five minutes, emotional sequencing, the Pro Toggle and Time Machine present.'],
+    marketing:  ['Marketing', 'Brand drift — red #E8443A, dark chrome, and $49 pricing must be retired.'],
+    ops:        ['Operations', 'Real data binding and persistence: sign in → work → leave → return → resume.'],
+    cto:        ['CTO', 'Architecture, the RSI loops, the system of record, and the known P0 link fix.'],
+    founder:    ['Founder', 'Nothing ships or demos unverified by you in a real browser.']
+  };
+
+  function apply(lens) {
+    buttons.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-lens') === lens));
+    });
+
+    var all = lens === 'all';
+    cards.concat(gates).forEach(function (el) {
+      var has = (el.getAttribute('data-lenses') || '').split(' ').indexOf(lens) > -1;
+      el.classList.toggle('dimmed', !all && !has);
+      el.classList.toggle('lens-on', !all && has && el.classList.contains('card'));
+    });
+
+    // dim a whole folio if nothing in it matches
+    tiers.forEach(function (t) {
+      if (all) { t.classList.remove('tier-dimmed'); return; }
+      var live = t.querySelectorAll('[data-card]:not(.dimmed), [data-gate]:not(.dimmed)').length;
+      t.classList.toggle('tier-dimmed', live === 0);
+    });
+
+    var c = COPY[lens] || COPY.all;
+    note.style.opacity = 0;
+    setTimeout(function () {
+      note.innerHTML = '<span class="who">' + c[0] + '</span>' + c[1];
+      note.style.opacity = 1;
+    }, 130);
+  }
+
+  lensRow.addEventListener('click', function (e) {
+    var btn = e.target.closest('.lens');
+    if (btn) apply(btn.getAttribute('data-lens'));
+  });
+  resetBtn.addEventListener('click', function () {
+    apply('all');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // honor reduced-motion: show the still plate instead of the looping video
+  try {
+    var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+    var seal = document.querySelector('video.seal');
+    if (seal && rm && rm.matches) { seal.removeAttribute('autoplay'); seal.pause(); }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
